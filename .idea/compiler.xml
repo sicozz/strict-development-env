@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="21" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="java-multimodule-template.core" options="-Werror -Xlint:all -Xlint:-processing" />
+      <module name="java-multimodule-template.core.main" options="-Werror -Xlint:all -Xlint:-processing" />
+      <module name="java-multimodule-template.core.test" options="-Werror -Xlint:all -Xlint:-processing" />
+      <module name="java-multimodule-template.service" options="-Werror -Xlint:all -Xlint:-processing" />
+      <module name="java-multimodule-template.service.main" options="-Werror -Xlint:all -Xlint:-processing" />
+      <module name="java-multimodule-template.service.test" options="-Werror -Xlint:all -Xlint:-processing" />
+    </option>
+  </component>
+</project>

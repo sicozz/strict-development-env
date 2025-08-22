@@ -1,0 +1,3 @@
+/*
+ * Copyright (c) $YEAR Palantir Technologies Inc. All rights reserved.
+ */
