@@ -1,7 +1,7 @@
 /*
- * Copyright (c) 2025 Palantir Technologies Inc. All rights reserved.
+ * Copyright (c) 2025 Example Company Inc. All rights reserved.
  */
-package com.palantir.template.service;
+package com.example.template.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
@@ -17,8 +17,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.palantir.template.core.User;
-import com.palantir.template.core.UserRepository;
+import com.example.template.core.User;
+import com.example.template.core.UserRepository;
 
 @ExtendWith(MockitoExtension.class)
 final class UserServiceTest {

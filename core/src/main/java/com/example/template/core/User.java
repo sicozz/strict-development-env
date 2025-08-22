@@ -1,7 +1,7 @@
 /*
- * Copyright (c) 2025 Palantir Technologies Inc. All rights reserved.
+ * Copyright (c) 2025 Example Company Inc. All rights reserved.
  */
-package com.palantir.template.core;
+package com.example.template.core;
 
 import java.util.Objects;
 

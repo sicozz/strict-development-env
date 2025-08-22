@@ -1,15 +1,29 @@
 plugins {
     id("java")
-    id("com.diffplug.spotless") version "6.25.0"
+    id("com.diffplug.spotless") version "7.0.0.BETA2"
     id("checkstyle")
-    id("com.github.spotbugs") version "6.0.7"
+    id("com.github.spotbugs") version "6.0.26"
     id("jacoco")
     id("jacoco-report-aggregation")
+    id("org.owasp.dependencycheck") version "10.0.4"
 }
 
 allprojects {
-    group = "com.palantir.template"
+    group = "com.example.template"
     version = "1.0.0"
+}
+
+
+// Global dependency vulnerability scanning
+dependencyCheck {
+    format = "ALL"
+    failBuildOnCVSS = 7.0f
+    suppressionFile = "gradle/dependency-suppression.xml"
+    analyzers {
+        assemblyEnabled = false
+        nuspecEnabled = false
+        nugetconfEnabled = false
+    }
 }
 
 subprojects {
@@ -23,17 +37,35 @@ subprojects {
         toolchain {
             languageVersion.set(JavaLanguageVersion.of(21))
         }
+        withJavadocJar()
+        withSourcesJar()
     }
 
     tasks.withType<JavaCompile> {
-        options.compilerArgs.addAll(listOf("-Werror", "-Xlint:all", "-Xlint:-processing"))
+        options.apply {
+            compilerArgs.addAll(listOf(
+                "-Werror",
+                "-Xlint:all",
+                "-Xlint:-processing",
+                "-parameters",
+                "--enable-preview"
+            ))
+            encoding = "UTF-8"
+            release.set(21)
+        }
+    }
+
+    tasks.withType<Test> {
+        jvmArgs("--enable-preview")
+        systemProperty("file.encoding", "UTF-8")
+        maxParallelForks = Runtime.getRuntime().availableProcessors().div(2).takeIf { it > 0 } ?: 1
     }
 
     dependencies {
-        testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
-        testImplementation("org.assertj:assertj-core:3.25.3")
-        testImplementation("org.mockito:mockito-core:5.11.0")
-        testImplementation("org.mockito:mockito-junit-jupiter:5.11.0")
+        testImplementation("org.junit.jupiter:junit-jupiter:5.11.2")
+        testImplementation("org.assertj:assertj-core:3.26.3")
+        testImplementation("org.mockito:mockito-core:5.14.2")
+        testImplementation("org.mockito:mockito-junit-jupiter:5.14.2")
     }
 
     tasks.test {
@@ -64,7 +96,7 @@ subprojects {
 
     // Checkstyle configuration
     checkstyle {
-        toolVersion = "10.12.7"
+        toolVersion = "10.20.1"
         configFile = rootProject.file("gradle/checkstyle.xml")
         isIgnoreFailures = false
         maxWarnings = 0
@@ -83,12 +115,17 @@ subprojects {
         reportLevel.set(com.github.spotbugs.snom.Confidence.LOW)
         excludeFilter.set(rootProject.file("gradle/spotbugs-exclude.xml"))
         ignoreFailures.set(false)
+        toolVersion = "4.8.6"
     }
 
     tasks.spotbugsMain {
         reports.create("html") {
             required.set(true)
             outputLocation.set(layout.buildDirectory.file("reports/spotbugs/main.html"))
+        }
+        reports.create("sarif") {
+            required.set(true)
+            outputLocation.set(layout.buildDirectory.file("reports/spotbugs/main.sarif"))
         }
     }
 

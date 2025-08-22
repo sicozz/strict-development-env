@@ -1,7 +1,7 @@
 /*
- * Copyright (c) 2025 Palantir Technologies Inc. All rights reserved.
+ * Copyright (c) 2025 Example Company Inc. All rights reserved.
  */
-package com.palantir.template.service;
+package com.example.template.service;
 
 import java.util.List;
 import java.util.Optional;
@@ -9,8 +9,8 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.palantir.template.core.User;
-import com.palantir.template.core.UserRepository;
+import com.example.template.core.User;
+import com.example.template.core.UserRepository;
 
 /** Service class for user operations. */
 public final class UserService {
